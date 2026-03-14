@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benjamin Luxurious | Premium Cafe & Bar</title>
+    <style>
+        :root {
+            --gold: #c5a059;
+            --dark-bg: #050505;
+            --card-bg: #0f0f0f;
+            --text: #ffffff;
+            --neon: 0 0 20px rgba(197, 160, 89, 0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--dark-bg); color: var(--text); overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%; height: 80px;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 5%; background: rgba(5, 5, 5, 0.7);
+            backdrop-filter: blur(10px); z-index: 1000;
+        }
+        .nav-logo { height: 45px; filter: drop-shadow(var(--neon)); }
+
+        /* Background Video Hero Section */
+        .hero {
+            position: relative; height: 100vh; width: 100%;
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; text-align: center; overflow: hidden;
+        }
+
+        #bg-video {
+            position: absolute; top: 50%; left: 50%;
+            min-width: 100%; min-height: 100%;
+            width: auto; height: auto;
+            transform: translate(-50%, -50%);
+            z-index: -2;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6); /* Videonun üstüne koyu katman */
+            z-index: -1;
+        }
+
+        .hero-content h1 { font-size: clamp(2.5rem, 8vw, 5rem); color: var(--gold); letter-spacing: 5px; margin-bottom: 10px; text-shadow: 2px 2px 10px rgba(0,0,0,0.8); }
+        .hero-content p { font-size: 1.1rem; letter-spacing: 3px; color: #eee; }
+
+        /* Horizontal Scroll - Netflix Style */
+        section { padding: 80px 5% 40px; }
+        h2 { font-size: 1.8rem; color: var(--gold); margin-bottom: 30px; border-left: 4px solid var(--gold); padding-left: 15px; text-transform: uppercase; }
+        
+        .scroller {
+            display: flex; gap: 20px; overflow-x: auto; padding-bottom: 20px;
+            scroll-snap-type: x mandatory; scrollbar-width: none;
+        }
+        .scroller::-webkit-scrollbar { display: none; }
+        
+        .card {
+            min-width: 320px; height: 450px; border-radius: 12px; overflow: hidden;
+            position: relative; flex-shrink: 0; scroll-snap-align: start;
+            border: 1px solid rgba(197, 160, 89, 0.1); transition: 0.4s;
+        }
+        .card:hover { border-color: var(--gold); transform: translateY(-5px); }
+        .card img { width: 100%; height: 100%; object-fit: cover; }
+        .card-info {
+            position: absolute; bottom: 0; width: 100%; padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+        }
+
+        /* Menu Grid */
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .menu-item { background: var(--card-bg); border-radius: 15px; padding: 15px; border: 1px solid #1a1a1a; text-align: center; }
+        .menu-item img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; }
+        .menu-item h3 { color: var(--gold); margin-bottom: 8px; }
+
+        /* Buttons & Footer */
+        .btn {
+            display: inline-block; padding: 12px 35px; background: var(--gold);
+            color: #000; text-decoration: none; font-weight: bold; border-radius: 50px;
+            transition: 0.3s; margin-top: 20px;
+        }
+        .btn:hover { background: #fff; transform: scale(1.05); }
+
+        .map-frame { border-radius: 15px; overflow: hidden; height: 350px; border: 1px solid var(--gold); margin-top: 20px; }
+        footer { padding: 50px 5%; text-align: center; border-top: 1px solid rgba(197, 160, 89, 0.2); }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <img src="benjamin-logo.png.png" class="nav-logo" alt="Benjamin Logo">
+        <a href="https://wa.me/905337045997" class="btn" style="margin:0; padding: 8px 18px; font-size: 0.8rem;">REZERVASYON</a>
+    </nav>
+
+    <div class="hero">
+        <video autoplay muted loop playsinline id="bg-video">
+            <source src="benjamin.mp4.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <img src="benjamin-logo.png.png" style="width: 100px; margin-bottom: 20px;" alt="Logo">
+            <h1>BENJAMIN</h1>
+            <p>LUXURIOUS CAFE & BAR</p>
+            <a href="#menu" class="btn">MENÜYÜ GÖR</a>
+        </div>
+    </div>
+
+    <section id="events">
+        <h2>Etkinlikler</h2>
+        <div class="scroller">
+            <div class="card">
+                <img src="miko.png.png" alt="Mikotin Band">
+                <div class="card-info"><h3>Mikotin Band</h3><p>Haftanın 3 Günü Canlı Müzik</p></div>
+            </div>
+            <div class="card">
+                <img src="dj.jpg.jpg" alt="DJ Cemil Gece">
+                <div class="card-info"><h3>DJ Cemil Gece</h3><p>Performans ve Ritim</p></div>
+            </div>
+            <div class="card">
+                <img src="whiskey.jpg.jpg" alt="Whiskey Night">
+                <div class="card-info"><h3>Premium Nights</h3><p>Özel Seçki Deneyimi</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu">
+        <h2>Öne Çıkan Lezzetler</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="cosmo.jpg.jpg" alt="Cosmo">
+                <h3>Cosmopolitan</h3>
+                <p>Karakteristik bir meyve dokunuşu.</p>
+            </div>
+            <div class="menu-item">
+                <img src="pina-colada.jpg.jpg" alt="Pina">
+                <h3>Pina Colada</h3>
+                <p>Tropikal serinlik.</p>
+            </div>
+            <div class="menu-item">
+                <img src="classic-nargile.png.png" alt="Nargile">
+                <h3>Classic Nargile</h3>
+                <p>Zengin aroma seçenekleri.</p>
+            </div>
+            <div class="menu-item">
+                <img src="whiskey.jpg.jpg" alt="Whiskey">
+                <h3>Premium Whiskey</h3>
+                <p>Şık ve derin bir aroma profili.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="location">
+        <h2>Bize Ulaşın</h2>
+        <div class="map-frame">
+            <iframe 
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3220.1043873359!2d36.11784025235245!3d36.188343044350674!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1525c38b5f2e4f09%3A0xebf77365ed381507!2sBenjamin%20Luxurious%20Cafe!5e0!3m2!1str!2str!4v1773527484945!5m2!1str!2str" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe> loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <img src="benjamin-logo.png.png" style="height: 50px; margin-bottom: 15px;" alt="Logo">
+        <p>Benjamin Luxurious Cafe & Bar</p>
+        <p style="font-size: 0.7rem; color: #555; margin-top: 15px;">© 2026 - Tüm Hakları Saklıdır.</p>
+    </footer>
+
+</body>
+</html>
